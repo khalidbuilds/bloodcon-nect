@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation History - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar" style="background: linear-gradient(180deg, #e07b0f 0%, #c96d09 100%);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>BloodConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main</span>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="alerts.html">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Alerts</span>
+                    </a>
+                    <a href="history.html" class="active">
+                        <i class="fa-solid fa-history"></i>
+                        <span>Donation History</span>
+                    </a>
+                    <a href="profile.html">
+                        <i class="fa-solid fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" style="background: linear-gradient(135deg, #ff9f1c, #e07b0f);">D</div>
+                    <div class="user-details">
+                        <div class="user-name">Donor User</div>
+                        <div class="user-role">Registered Donor</div>
+                    </div>
+                    <a href="../index.html" style="color: var(--gray-400);" onclick="BloodConnectDB.logout()">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Donation History</h1>
+            </div>
+
+            <!-- Stats -->
+            <div class="dashboard-grid" style="margin-bottom: var(--space-xl);">
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #ff9f1c, #e07b0f);">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3>3</h3>
+                        <p>Total Donations</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #06d6a0, #05b487);">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3>9</h3>
+                        <p>Lives Saved</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #e63946, #c1121f);">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3>45</h3>
+                        <p>Days Since Last Donation</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #7b2cbf, #5a189a);">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3>Bronze</h3>
+                        <p>Donor Rank</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">All Donations</h3>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Location</th>
+                                    <th>Blood Type</th>
+                                    <th>Units</th>
+                                    <th>Status</th>
+                                    <th>Certificate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>January 15, 2026</td>
+                                    <td>Central Blood Bank</td>
+                                    <td><span class="blood-tag blood-a-pos">A+</span></td>
+                                    <td>1</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td><button class="btn btn-sm btn-secondary"><i class="fa-solid fa-download"></i> Download</button></td>
+                                </tr>
+                                <tr>
+                                    <td>November 20, 2025</td>
+                                    <td>Red Cross Center</td>
+                                    <td><span class="blood-tag blood-a-pos">A+</span></td>
+                                    <td>1</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td><button class="btn btn-sm btn-secondary"><i class="fa-solid fa-download"></i> Download</button></td>
+                                </tr>
+                                <tr>
+                                    <td>August 05, 2025</td>
+                                    <td>City General Hospital</td>
+                                    <td><span class="blood-tag blood-a-pos">A+</span></td>
+                                    <td>1</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td><button class="btn btn-sm btn-secondary"><i class="fa-solid fa-download"></i> Download</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

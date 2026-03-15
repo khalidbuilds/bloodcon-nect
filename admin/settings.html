@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar" style="background: linear-gradient(180deg, #5a189a 0%, #3d0a6d 100%);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo"><i class="fa-solid fa-droplet"></i><span>BloodConnect</span></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section"><span class="nav-section-title">Dashboard</span><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i><span>Overview</span></a></div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Management</span>
+                    <a href="hospitals.html"><i class="fa-solid fa-hospital"></i><span>Hospitals</span></a>
+                    <a href="bloodbanks.html"><i class="fa-solid fa-vial"></i><span>Blood Banks</span></a>
+                    <a href="donors.html"><i class="fa-solid fa-users"></i><span>Donors</span></a>
+                    <a href="requests.html"><i class="fa-solid fa-clipboard-list"></i><span>All Requests</span></a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">System</span>
+                    <a href="analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+                    <a href="settings.html" class="active"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" style="background: linear-gradient(135deg, #7b2cbf, #5a189a);">A</div>
+                    <div class="user-details"><div class="user-name">Admin User</div><div class="user-role">System Administrator</div></div>
+                    <a href="../index.html" style="color: var(--gray-400);" onclick="BloodConnectDB.logout()"><i class="fa-solid fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">System Settings</h1>
+            </div>
+
+            <div class="forms-grid">
+                <div class="form-card">
+                    <h3><i class="fa-solid fa-globe"></i> Platform Settings</h3>
+                    <div class="form-group">
+                        <label class="form-label">Platform Name</label>
+                        <input type="text" class="form-input" value="BloodConnect">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Support Email</label>
+                        <input type="email" class="form-input" value="support@bloodconnect.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Emergency Hotline</label>
+                        <input type="tel" class="form-input" value="+1-800-BLOOD-911">
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <h3><i class="fa-solid fa-bell"></i> Notification Settings</h3>
+                    <div class="form-group">
+                        <label class="urgent-toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch"></span>
+                            <div class="toggle-label">Email Notifications<span>Send email alerts to users</span></div>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="urgent-toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch"></span>
+                            <div class="toggle-label">SMS Notifications<span>Send SMS alerts to donors</span></div>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="urgent-toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch"></span>
+                            <div class="toggle-label">Push Notifications<span>Browser push notifications</span></div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <h3><i class="fa-solid fa-database"></i> Data Management</h3>
+                    <div class="form-group">
+                        <label class="form-label">Data Retention Period</label>
+                        <select class="form-select">
+                            <option>6 Months</option>
+                            <option selected>1 Year</option>
+                            <option>2 Years</option>
+                            <option>5 Years</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary" style="margin-top: var(--space-md);"><i class="fa-solid fa-download"></i> Export All Data</button>
+                </div>
+
+                <div class="form-card">
+                    <h3><i class="fa-solid fa-shield-halved"></i> Security</h3>
+                    <div class="form-group">
+                        <label class="urgent-toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch"></span>
+                            <div class="toggle-label">Two-Factor Authentication<span>Require 2FA for admin login</span></div>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="urgent-toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch"></span>
+                            <div class="toggle-label">Session Timeout<span>Auto-logout after inactivity</span></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: var(--space-xl); text-align: center;">
+                <button class="btn btn-primary btn-lg"><i class="fa-solid fa-save"></i> Save Settings</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

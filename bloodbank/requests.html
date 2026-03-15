@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incoming Requests - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" style="background: linear-gradient(180deg, #1d6b5e 0%, #1a5a4a 100%);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>BloodConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main</span>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="inventory.html">
+                        <i class="fa-solid fa-database"></i>
+                        <span>Inventory</span>
+                    </a>
+                    <a href="requests.html" class="active">
+                        <i class="fa-solid fa-inbox"></i>
+                        <span>Incoming Requests</span>
+                    </a>
+                    <a href="allocation.html">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                        <span>Blood Allocation</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Reports</span>
+                    <a href="reports.html">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" style="background: linear-gradient(135deg, #2a9d8f, #1d6b5e);">BB</div>
+                    <div class="user-details">
+                        <div class="user-name">Blood Bank User</div>
+                        <div class="user-role">Central Blood Bank</div>
+                    </div>
+                    <a href="../index.html" style="color: var(--gray-400);" onclick="BloodConnectDB.logout()">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Incoming Blood Requests</h1>
+                <div style="display: flex; gap: var(--space-md);">
+                    <span class="badge badge-warning" style="padding: 8px 16px; font-size: 0.9rem;">
+                        <i class="fa-solid fa-clock"></i> <span id="pendingCount">0</span> Pending
+                    </span>
+                </div>
+            </div>
+
+            <!-- Request Cards -->
+            <div id="requestsContainer" style="display: grid; gap: var(--space-lg);">
+                <!-- Populated by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Get current user
+        const user = BloodConnectDB.getCurrentUser();
+        
+        if (!user || user.role !== 'bloodbank') {
+            window.location.href = 'login.html';
+        }
+
+        // Get requests
+        let requests = BloodConnectDB.getRequests();
+        let inventory = BloodConnectDB.getInventory(1);
+        
+        // Filter pending requests
+        const pendingRequests = requests.filter(r => r.status === 'pending' || r.status === 'matched');
+        
+        document.getElementById('pendingCount').textContent = pendingRequests.length;
+        
+        // Render requests
+        const container = document.getElementById('requestsContainer');
+        
+        if (pendingRequests.length === 0) {
+            container.innerHTML = `
+                <div class="card" style="text-align: center; padding: var(--space-3xl);">
+                    <i class="fa-solid fa-inbox" style="font-size: 4rem; color: var(--gray-300); margin-bottom: var(--space-lg);"></i>
+                    <h3 style="color: var(--gray-500); margin-bottom: var(--space-sm);">No Pending Requests</h3>
+                    <p style="color: var(--gray-400);">All blood requests have been processed.</p>
+                </div>
+            `;
+        } else {
+            pendingRequests.forEach(request => {
+                // Check if we have matching inventory
+                const inventoryItem = inventory.find(i => i.blood_type === request.blood_type);
+                const hasMatch = inventoryItem && inventoryItem.units_available >= request.units_required;
+                
+                const urgencyColors = {
+                    'low': 'var(--info)',
+                    'medium': 'var(--warning)',
+                    'high': '#ff6b6b',
+                    'critical': 'var(--primary)'
+                };
+                
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.borderLeft = `4px solid ${urgencyColors[request.urgency_level]}`;
+                card.innerHTML = `
+                    <div class="card-body">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--space-lg);">
+                            <div>
+                                <h3 style="font-size: 1.25rem; margin-bottom: var(--space-xs);">
+                                    <span class="blood-tag blood-${request.blood_type.toLowerCase().replace('+', 'pos').replace('-', 'neg')}" style="display: inline-block; margin-right: var(--space-sm);">
+                                        ${request.blood_type}
+                                    </span>
+                                    ${request.units_required} Units Required
+                                </h3>
+                                <p style="color: var(--gray-500);">
+                                    <i class="fa-solid fa-hospital"></i> ${request.hospital_name}
+                                </p>
+                            </div>
+                            <div style="text-align: right;">
+                                <span class="badge ${request.urgency_level === 'critical' || request.urgency_level === 'high' ? 'badge-danger' : 'badge-warning'}" style="font-size: 0.85rem; padding: 6px 12px;">
+                                    ${request.urgency_level.toUpperCase()}
+                                </span>
+                                <p style="font-size: 0.85rem; color: var(--gray-400); margin-top: var(--space-sm);">
+                                    ${new Date(request.created_at).toLocaleString()}
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); margin-bottom: var(--space-lg);">
+                            <div style="padding: var(--space-md); background: var(--gray-50); border-radius: var(--radius-md); text-align: center;">
+                                <div style="font-size: 0.85rem; color: var(--gray-500); margin-bottom: var(--space-xs);">Available in Inventory</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: ${hasMatch ? 'var(--success)' : 'var(--danger)'}">
+                                    ${inventoryItem ? inventoryItem.units_available : 0}
+                                </div>
+                            </div>
+                            <div style="padding: var(--space-md); background: var(--gray-50); border-radius: var(--radius-md); text-align: center;">
+                                <div style="font-size: 0.85rem; color: var(--gray-500); margin-bottom: var(--space-xs);">Blood Bank</div>
+                                <div style="font-size: 1rem; font-weight: 600;">Central Blood Bank</div>
+                            </div>
+                            <div style="padding: var(--space-md); background: var(--gray-50); border-radius: var(--radius-md); text-align: center;">
+                                <div style="font-size: 0.85rem; color: var(--gray-500); margin-bottom: var(--space-xs);">Status</div>
+                                <div style="font-size: 1rem; font-weight: 600;">${request.status}</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: var(--space-md); justify-content: flex-end;">
+                            <button class="btn btn-secondary" onclick="declineRequest(${request.id})">
+                                <i class="fa-solid fa-times"></i> Decline
+                            </button>
+                            ${hasMatch ? `
+                                <button class="btn btn-success" style="background: linear-gradient(135deg, #2a9d8f, #1d6b5e);" onclick="fulfillRequest(${request.id}, '${request.blood_type}', ${request.units_required})">
+                                    <i class="fa-solid fa-check"></i> Fulfill Request
+                                </button>
+                            ` : `
+                                <button class="btn btn-warning" onclick="partialFulfill(${request.id}, '${request.blood_type}', ${inventoryItem ? inventoryItem.units_available : 0}, ${request.units_required})">
+                                    <i class="fa-solid fa-partly"></i> Partial (${inventoryItem ? inventoryItem.units_available : 0} units)
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // Fulfill request
+        function fulfillRequest(id, bloodType, units) {
+            if (confirm(`Confirm allocating ${units} units of ${bloodType} blood to this request?`)) {
+                // Update inventory
+                const inventoryItem = inventory.find(i => i.blood_type === bloodType);
+                if (inventoryItem) {
+                    inventoryItem.units_available -= units;
+                    localStorage.setItem('bc_inventory', JSON.stringify(inventory));
+                }
+                
+                // Update request status
+                requests = requests.map(r => {
+                    if (r.id === id) {
+                        return { ...r, status: 'fulfilled' };
+                    }
+                    return r;
+                });
+                localStorage.setItem('bc_requests', JSON.stringify(requests));
+                
+                showToast('Request fulfilled successfully!', 'success');
+                setTimeout(() => window.location.reload(), 1500);
+            }
+        }
+        
+        // Partial fulfill
+        function partialFulfill(id, bloodType, available, required) {
+            if (confirm(`Allocate all ${available} available units? The hospital will be notified.`)) {
+                // Update inventory
+                const inventoryItem = inventory.find(i => i.blood_type === bloodType);
+                if (inventoryItem) {
+                    inventoryItem.units_available = 0;
+                    localStorage.setItem('bc_inventory', JSON.stringify(inventory));
+                }
+                
+                // Update request
+                requests = requests.map(r => {
+                    if (r.id === id) {
+                        return { ...r, status: 'fulfilled', units_required: available };
+                    }
+                    return r;
+                });
+                localStorage.setItem('bc_requests', JSON.stringify(requests));
+                
+                showToast('Partial allocation completed!', 'success');
+                setTimeout(() => window.location.reload(), 1500);
+            }
+        }
+        
+        // Decline request
+        function declineRequest(id) {
+            if (confirm('Are you sure you want to decline this request?')) {
+                requests = requests.map(r => {
+                    if (r.id === id) {
+                        return { ...r, status: 'cancelled' };
+                    }
+                    return r;
+                });
+                localStorage.setItem('bc_requests', JSON.stringify(requests));
+                
+                showToast('Request declined', 'info');
+                setTimeout(() => window.location.reload(), 1500);
+            }
+        }
+    </script>
+</body>
+</html>

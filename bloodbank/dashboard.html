@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank Dashboard - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" style="background: linear-gradient(180deg, #1d6b5e 0%, #1a5a4a 100%);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>BloodConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main</span>
+                    <a href="dashboard.html" class="active">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="inventory.html">
+                        <i class="fa-solid fa-database"></i>
+                        <span>Inventory</span>
+                    </a>
+                    <a href="requests.html">
+                        <i class="fa-solid fa-inbox"></i>
+                        <span>Incoming Requests</span>
+                    </a>
+                    <a href="allocation.html">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                        <span>Blood Allocation</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Reports</span>
+                    <a href="reports.html">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" style="background: linear-gradient(135deg, #2a9d8f, #1d6b5e);">BB</div>
+                    <div class="user-details">
+                        <div class="user-name">Blood Bank User</div>
+                        <div class="user-role">Central Blood Bank</div>
+                    </div>
+                    <a href="../index.html" style="color: var(--gray-400);" onclick="BloodConnectDB.logout()">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Blood Bank Dashboard</h1>
+                <a href="inventory.html" class="btn btn-success" style="background: linear-gradient(135deg, #2a9d8f, #1d6b5e);">
+                    <i class="fa-solid fa-plus"></i> Update Inventory
+                </a>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="dashboard-grid">
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #2a9d8f, #1d6b5e);">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="totalUnits">0</h3>
+                        <p>Total Units Available</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #e63946, #c1121f);">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="lowStock">0</h3>
+                        <p>Low Stock Alerts</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #ff9f1c, #e07b0f);">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="pendingRequests">0</h3>
+                        <p>Pending Requests</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #7b2cbf, #5a189a);">
+                        <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="fulfilledThisMonth">0</h3>
+                        <p>Fulfilled This Month</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Overview & Requests -->
+            <div class="dashboard-charts">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Current Inventory by Blood Type</h3>
+                        <a href="inventory.html" class="btn btn-sm btn-secondary">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="inventoryGrid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md);">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Requests</h3>
+                        <a href="requests.html" class="btn btn-sm btn-secondary">View All</a>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Hospital</th>
+                                        <th>Blood Type</th>
+                                        <th>Units</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requestsTableBody">
+                                    <!-- Populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expiring Soon -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fa-solid fa-clock" style="color: var(--warning);"></i> Units Expiring Soon (Within 7 Days)</h3>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Blood Type</th>
+                                    <th>Units</th>
+                                    <th>Expiry Date</th>
+                                    <th>Days Left</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expiringTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Get current user
+        const user = BloodConnectDB.getCurrentUser();
+        
+        if (!user || user.role !== 'bloodbank') {
+            window.location.href = 'login.html';
+        }
+
+        // Get inventory
+        const inventory = BloodConnectDB.getInventory(1); // First blood bank
+        
+        // Calculate stats
+        const totalUnits = inventory.reduce((sum, item) => sum + item.units_available, 0);
+        const lowStock = inventory.filter(item => item.units_available < 10).length;
+        
+        // Get requests
+        const requests = BloodConnectDB.getRequests();
+        const pendingRequests = requests.filter(r => r.status === 'pending' || r.status === 'matched');
+        
+        // Update stats
+        document.getElementById('totalUnits').textContent = totalUnits;
+        document.getElementById('lowStock').textContent = lowStock;
+        document.getElementById('pendingRequests').textContent = pendingRequests.length;
+        document.getElementById('fulfilledThisMonth').textContent = requests.filter(r => r.status === 'fulfilled').length;
+
+        // Render inventory grid
+        const inventoryGrid = document.getElementById('inventoryGrid');
+        const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+        
+        bloodTypes.forEach(bt => {
+            const item = inventory.find(i => i.blood_type === bt);
+            const units = item ? item.units_available : 0;
+            const isLow = units < 10;
+            
+            const card = document.createElement('div');
+            card.style.cssText = `
+                padding: var(--space-md);
+                background: ${isLow ? 'rgba(230, 57, 70, 0.1)' : 'var(--gray-50)'};
+                border-radius: var(--radius-md);
+                text-align: center;
+                border: 2px solid ${isLow ? 'var(--primary)' : 'transparent'};
+            `;
+            card.innerHTML = `
+                <div class="blood-tag blood-${bt.toLowerCase().replace('+', 'pos').replace('-', 'neg')}" style="margin: 0 auto var(--space-sm); width: 50px; height: 35px; font-size: 1rem;">
+                    ${bt}
+                </div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--dark);">${units}</div>
+                <div style="font-size: 0.8rem; color: var(--gray-500);">units</div>
+            `;
+            inventoryGrid.appendChild(card);
+        });
+
+        // Render recent requests
+        const requestsTableBody = document.getElementById('requestsTableBody');
+        
+        pendingRequests.slice(0, 5).forEach(request => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${request.hospital_name}</td>
+                <td><span class="blood-tag blood-${request.blood_type.toLowerCase().replace('+', 'pos').replace('-', 'neg')}">${request.blood_type}</span></td>
+                <td>${request.units_required}</td>
+                <td><span class="badge ${request.status === 'pending' ? 'badge-warning' : 'badge-info'}">${request.status}</span></td>
+            `;
+            requestsTableBody.appendChild(row);
+        });
+
+        // Render expiring units
+        const expiringTableBody = document.getElementById('expiringTableBody');
+        const today = new Date();
+        
+        inventory.forEach(item => {
+            const expiryDate = new Date(item.expiry_date);
+            const daysLeft = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+            
+            if (daysLeft <= 7 && daysLeft > 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="blood-tag blood-${item.blood_type.toLowerCase().replace('+', 'pos').replace('-', 'neg')}">${item.blood_type}</span></td>
+                    <td>${item.units_available}</td>
+                    <td>${expiryDate.toLocaleDateString()}</td>
+                    <td><span class="badge ${daysLeft <= 3 ? 'badge-danger' : 'badge-warning'}">${daysLeft} days</span></td>
+                    <td><button class="btn btn-sm btn-warning">Use First</button></td>
+                `;
+                expiringTableBody.appendChild(row);
+            }
+        });
+
+        if (expiringTableBody.children.length === 0) {
+            expiringTableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: var(--space-xl); color: var(--gray-500);">No units expiring soon</td></tr>';
+        }
+    </script>
+</body>
+</html>

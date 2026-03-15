@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" style="background: linear-gradient(180deg, #1d6b5e 0%, #1a5a4a 100%);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>BloodConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main</span>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="inventory.html" class="active">
+                        <i class="fa-solid fa-database"></i>
+                        <span>Inventory</span>
+                    </a>
+                    <a href="requests.html">
+                        <i class="fa-solid fa-inbox"></i>
+                        <span>Incoming Requests</span>
+                    </a>
+                    <a href="allocation.html">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                        <span>Blood Allocation</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Reports</span>
+                    <a href="reports.html">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" style="background: linear-gradient(135deg, #2a9d8f, #1d6b5e);">BB</div>
+                    <div class="user-details">
+                        <div class="user-name">Blood Bank User</div>
+                        <div class="user-role">Central Blood Bank</div>
+                    </div>
+                    <a href="../index.html" style="color: var(--gray-400);" onclick="BloodConnectDB.logout()">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Blood Inventory Management</h1>
+                <button class="btn btn-success" style="background: linear-gradient(135deg, #2a9d8f, #1d6b5e);" onclick="openModal('addInventoryModal')">
+                    <i class="fa-solid fa-plus"></i> Add Blood Stock
+                </button>
+            </div>
+
+            <!-- Inventory Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Current Inventory</h3>
+                    <div style="display: flex; gap: var(--space-md);">
+                        <input type="text" class="form-input" id="searchInput" placeholder="Search..." style="width: 200px;">
+                        <select class="form-select" id="bloodTypeFilter" style="width: 150px;">
+                            <option value="">All Blood Types</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div class="table-container">
+                        <table class="data-table" id="inventoryTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Blood Type</th>
+                                    <th>Units Available</th>
+                                    <th>Expiry Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Inventory Modal -->
+    <div class="modal-overlay" id="addInventoryModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add Blood Stock</h3>
+                <button class="modal-close" onclick="closeModal('addInventoryModal')"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="addInventoryForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Blood Type *</label>
+                        <select class="form-select" name="blood_type" required>
+                            <option value="">Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Number of Units *</label>
+                        <input type="number" class="form-input" name="units" min="1" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Expiry Date *</label>
+                        <input type="date" class="form-input" name="expiry_date" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addInventoryModal')">Cancel</button>
+                    <button type="submit" class="btn btn-success" style="background: linear-gradient(135deg, #2a9d8f, #1d6b5e);">Add Stock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Get current user
+        const user = BloodConnectDB.getCurrentUser();
+        
+        if (!user || user.role !== 'bloodbank') {
+            window.location.href = 'login.html';
+        }
+
+        // Get inventory
+        let inventory = BloodConnectDB.getInventory(1);
+        
+        // Render inventory table
+        function renderInventory() {
+            const tableBody = document.getElementById('inventoryTableBody');
+            tableBody.innerHTML = '';
+            
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const bloodTypeFilter = document.getElementById('bloodTypeFilter').value;
+            
+            let filteredInventory = inventory.filter(item => {
+                const matchSearch = item.blood_type.toLowerCase().includes(searchTerm);
+                const matchBloodType = !bloodTypeFilter || item.blood_type === bloodTypeFilter;
+                return matchSearch && matchBloodType;
+            });
+            
+            const today = new Date();
+            
+            filteredInventory.forEach(item => {
+                const expiryDate = new Date(item.expiry_date);
+                const daysLeft = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+                
+                let statusBadge = '';
+                if (item.units_available < 5) {
+                    statusBadge = '<span class="badge badge-danger">Critical</span>';
+                } else if (item.units_available < 10) {
+                    statusBadge = '<span class="badge badge-warning">Low Stock</span>';
+                } else if (daysLeft <= 7) {
+                    statusBadge = '<span class="badge badge-warning">Expiring Soon</span>';
+                } else {
+                    statusBadge = '<span class="badge badge-success">In Stock</span>';
+                }
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>#${item.id}</strong></td>
+                    <td><span class="blood-tag blood-${item.blood_type.toLowerCase().replace('+', 'pos').replace('-', 'neg')}">${item.blood_type}</span></td>
+                    <td><strong>${item.units_available}</strong></td>
+                    <td>${expiryDate.toLocaleDateString()}</td>
+                    <td>${statusBadge}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-icon edit" title="Edit" onclick="editInventory(${item.id})"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-icon delete" title="Delete" onclick="deleteInventory(${item.id})"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Add inventory
+        document.getElementById('addInventoryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            // Check if inventory item exists
+            const existingItem = inventory.find(i => i.blood_type === formData.get('blood_type'));
+            
+            if (existingItem) {
+                existingItem.units_available += parseInt(formData.get('units'));
+                existingItem.expiry_date = formData.get('expiry_date');
+            } else {
+                inventory.push({
+                    id: inventory.length + 1,
+                    blood_bank_id: 1,
+                    blood_type: formData.get('blood_type'),
+                    units_available: parseInt(formData.get('units')),
+                    expiry_date: formData.get('expiry_date')
+                });
+            }
+            
+            localStorage.setItem('bc_inventory', JSON.stringify([...inventory, ...BloodConnectDB.getInventory(2), ...BloodConnectDB.getInventory(3)]));
+            showToast('Inventory updated successfully!', 'success');
+            closeModal('addInventoryModal');
+            this.reset();
+            renderInventory();
+        });
+        
+        // Delete inventory
+        function deleteInventory(id) {
+            if (confirm('Are you sure you want to delete this inventory item?')) {
+                inventory = inventory.filter(i => i.id !== id);
+                localStorage.setItem('bc_inventory', JSON.stringify(inventory));
+                renderInventory();
+                showToast('Inventory item deleted', 'success');
+            }
+        }
+        
+        // Edit inventory
+        function editInventory(id) {
+            const item = inventory.find(i => i.id === id);
+            if (item) {
+                const newUnits = prompt('Enter new units count:', item.units_available);
+                if (newUnits !== null) {
+                    item.units_available = parseInt(newUnits);
+                    localStorage.setItem('bc_inventory', JSON.stringify(inventory));
+                    renderInventory();
+                    showToast('Inventory updated', 'success');
+                }
+            }
+        }
+        
+        // Filter events
+        document.getElementById('searchInput').addEventListener('input', renderInventory);
+        document.getElementById('bloodTypeFilter').addEventListener('change', renderInventory);
+        
+        // Initial render
+        renderInventory();
+    </script>
+</body>
+</html>

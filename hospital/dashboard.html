@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>BloodConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main</span>
+                    <a href="dashboard.html" class="active">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="create-request.html">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span>New Request</span>
+                    </a>
+                    <a href="requests.html">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>My Requests</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Support</span>
+                    <a href="#">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Help Center</span>
+                    </a>
+                    <a href="#">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">H</div>
+                    <div class="user-details">
+                        <div class="user-name">Hospital User</div>
+                        <div class="user-role">City General Hospital</div>
+                    </div>
+                    <a href="../index.html" style="color: var(--gray-400);" onclick="BloodConnectDB.logout()">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Hospital Dashboard</h1>
+                <a href="create-request.html" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> New Blood Request
+                </a>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="dashboard-grid">
+                <div class="stats-card">
+                    <div class="stats-icon red">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="totalRequests">0</h3>
+                        <p>Total Requests</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon yellow">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="pendingRequests">0</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon green">
+                        <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="fulfilledRequests">0</h3>
+                        <p>Fulfilled</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon blue">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3 id="criticalRequests">0</h3>
+                        <p>Critical Cases</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts & Recent Requests -->
+            <div class="dashboard-charts">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Request Activity (Last 7 Days)</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="requestsChart" height="250"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Blood Type Requests</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="bloodTypeChart" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Requests Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Blood Requests</h3>
+                    <a href="requests.html" class="btn btn-sm btn-secondary">View All</a>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div class="table-container">
+                        <table class="data-table" id="requestsTable">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Blood Type</th>
+                                    <th>Units</th>
+                                    <th>Urgency</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestsTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Get current user
+        const user = BloodConnectDB.getCurrentUser();
+        
+        if (!user || user.role !== 'hospital') {
+            window.location.href = 'login.html';
+        }
+
+        // Get requests for this hospital
+        const requests = BloodConnectDB.getRequests();
+        
+        // Update stats
+        document.getElementById('totalRequests').textContent = requests.length;
+        document.getElementById('pendingRequests').textContent = requests.filter(r => r.status === 'pending').length;
+        document.getElementById('fulfilledRequests').textContent = requests.filter(r => r.status === 'fulfilled').length;
+        document.getElementById('criticalRequests').textContent = requests.filter(r => r.urgency_level === 'critical').length;
+
+        // Populate requests table
+        const tableBody = document.getElementById('requestsTableBody');
+        
+        requests.slice(0, 5).forEach(request => {
+            const statusClass = {
+                'pending': 'badge-warning',
+                'matched': 'badge-info',
+                'fulfilled': 'badge-success',
+                'cancelled': 'badge-danger'
+            }[request.status] || 'badge-info';
+            
+            const urgencyClass = {
+                'low': 'badge-info',
+                'medium': 'badge-warning',
+                'high': 'badge-danger',
+                'critical': 'badge-danger'
+            }[request.urgency_level] || 'badge-info';
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>#${String(request.id).padStart(4, '0')}</strong></td>
+                <td><span class="blood-tag blood-${request.blood_type.toLowerCase().replace('+', 'pos').replace('-', 'neg')}">${request.blood_type}</span></td>
+                <td>${request.units_required}</td>
+                <td><span class="badge ${urgencyClass}">${request.urgency_level}</span></td>
+                <td><span class="badge ${statusClass}">${request.status}</span></td>
+                <td>${new Date(request.created_at).toLocaleDateString()}</td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn-icon" title="View Details"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-icon edit" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                    </div>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        // Initialize charts
+        initCharts();
+    </script>
+</body>
+</html>

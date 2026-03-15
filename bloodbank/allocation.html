@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Allocation - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar" style="background: linear-gradient(180deg, #1d6b5e 0%, #1a5a4a 100%);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>BloodConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main</span>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="inventory.html">
+                        <i class="fa-solid fa-database"></i>
+                        <span>Inventory</span>
+                    </a>
+                    <a href="requests.html">
+                        <i class="fa-solid fa-inbox"></i>
+                        <span>Incoming Requests</span>
+                    </a>
+                    <a href="allocation.html" class="active">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                        <span>Blood Allocation</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Reports</span>
+                    <a href="reports.html">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span>Reports</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" style="background: linear-gradient(135deg, #2a9d8f, #1d6b5e);">BB</div>
+                    <div class="user-details">
+                        <div class="user-name">Blood Bank User</div>
+                        <div class="user-role">Central Blood Bank</div>
+                    </div>
+                    <a href="../index.html" style="color: var(--gray-400);" onclick="BloodConnectDB.logout()">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Blood Allocation Management</h1>
+            </div>
+
+            <div class="dashboard-grid" style="margin-bottom: var(--space-xl);">
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #2a9d8f, #1d6b5e);">
+                        <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3>25</h3>
+                        <p>Units Allocated This Month</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #06d6a0, #05b487);">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3>8</h3>
+                        <p>Hospitals Served</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #e63946, #c1121f);">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3>2.5 hrs</h3>
+                        <p>Avg Response Time</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon" style="background: linear-gradient(135deg, #7b2cbf, #5a189a);">
+                        <i class="fa-solid fa-percentage"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h3>95%</h3>
+                        <p>Fulfillment Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Allocation History</h3>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Hospital</th>
+                                    <th>Blood Type</th>
+                                    <th>Units</th>
+                                    <th>Allocated Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#A001</td>
+                                    <td>City General Hospital</td>
+                                    <td><span class="blood-tag blood-a-pos">A+</span></td>
+                                    <td>3</td>
+                                    <td>Mar 15, 2026</td>
+                                    <td><span class="badge badge-success">Delivered</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#A002</td>
+                                    <td>St. Mary Medical Center</td>
+                                    <td><span class="blood-tag blood-o-pos">O+</span></td>
+                                    <td>5</td>
+                                    <td>Mar 14, 2026</td>
+                                    <td><span class="badge badge-success">Delivered</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#A003</td>
+                                    <td>Riverside Hospital</td>
+                                    <td><span class="blood-tag blood-b-pos">B+</span></td>
+                                    <td>2</td>
+                                    <td>Mar 13, 2026</td>
+                                    <td><span class="badge badge-success">Delivered</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#A004</td>
+                                    <td>City General Hospital</td>
+                                    <td><span class="blood-tag blood-ab-pos">AB+</span></td>
+                                    <td>1</td>
+                                    <td>Mar 12, 2026</td>
+                                    <td><span class="badge badge-success">Delivered</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-visual" style="background: linear-gradient(135deg, #7b2cbf 0%, #5a189a 100%);">
+            <h2>Admin Control Panel</h2>
+            <p>Manage the BloodConnect platform, monitor operations, and oversee all system activities.</p>
+            <ul class="feature-list">
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    <span>User management</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    <span>System monitoring</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Analytics dashboard</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Platform configuration</span>
+                </li>
+            </ul>
+        </div>
+        <div class="auth-form-container">
+            <a href="../index.html" class="auth-logo">
+                <i class="fa-solid fa-droplet"></i>
+                <span>BloodConnect</span>
+            </a>
+            <form class="auth-form" id="loginForm">
+                <h1>Admin Login</h1>
+                <p>Sign in to access the admin control panel</p>
+                
+                <div id="errorMessage" class="alert alert-danger" style="display: none;"></div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" name="email" placeholder="admin@bloodconnect.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div style="position: relative;">
+                        <input type="password" class="form-input" name="password" placeholder="Enter your password" required style="padding-right: 40px;">
+                        <span class="password-toggle" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--gray-400);">
+                            <i class="fa-solid fa-eye"></i>
+                        </span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-block btn-lg" style="background: linear-gradient(135deg, #7b2cbf, #5a189a); color: white;">
+                    <i class="fa-solid fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = this.email.value;
+            const password = this.password.value;
+            
+            const user = BloodConnectDB.login(email, password);
+            
+            if (user && user.role === 'admin') {
+                BloodConnectDB.setCurrentUser(user);
+                window.location.href = 'dashboard.html';
+            } else {
+                const errorDiv = document.getElementById('errorMessage');
+                errorDiv.textContent = 'Invalid admin credentials. Please try again.';
+                errorDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

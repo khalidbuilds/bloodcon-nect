@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Requests - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>BloodConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main</span>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="create-request.html">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span>New Request</span>
+                    </a>
+                    <a href="requests.html" class="active">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>My Requests</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Support</span>
+                    <a href="#">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Help Center</span>
+                    </a>
+                    <a href="#">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">H</div>
+                    <div class="user-details">
+                        <div class="user-name">Hospital User</div>
+                        <div class="user-role">City General Hospital</div>
+                    </div>
+                    <a href="../index.html" style="color: var(--gray-400);" onclick="BloodConnectDB.logout()">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">My Blood Requests</h1>
+                <a href="create-request.html" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> New Request
+                </a>
+            </div>
+
+            <!-- Filters -->
+            <div class="card" style="margin-bottom: var(--space-lg);">
+                <div class="card-body" style="display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap;">
+                    <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 200px;">
+                        <input type="text" class="form-input" id="searchInput" placeholder="Search requests...">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <select class="form-select" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="matched">Matched</option>
+                            <option value="fulfilled">Fulfilled</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <select class="form-select" id="urgencyFilter">
+                            <option value="">All Urgency</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requests Table -->
+            <div class="card">
+                <div class="card-body" style="padding: 0;">
+                    <div class="table-container">
+                        <table class="data-table" id="requestsTable">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Blood Type</th>
+                                    <th>Units</th>
+                                    <th>Urgency</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestsTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Request Details Modal -->
+    <div class="modal-overlay" id="requestModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Request Details</h3>
+                <button class="modal-close"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Populated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('requestModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Get current user
+        const user = BloodConnectDB.getCurrentUser();
+        
+        if (!user || user.role !== 'hospital') {
+            window.location.href = 'login.html';
+        }
+
+        // Get requests
+        let requests = BloodConnectDB.getRequests();
+        
+        // Render table
+        function renderRequests() {
+            const tableBody = document.getElementById('requestsTableBody');
+            tableBody.innerHTML = '';
+            
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const urgencyFilter = document.getElementById('urgencyFilter').value;
+            
+            let filteredRequests = requests.filter(r => {
+                const matchSearch = r.id.toString().includes(searchTerm) || 
+                                    r.blood_type.toLowerCase().includes(searchTerm);
+                const matchStatus = !statusFilter || r.status === statusFilter;
+                const matchUrgency = !urgencyFilter || r.urgency_level === urgencyFilter;
+                return matchSearch && matchStatus && matchUrgency;
+            });
+            
+            filteredRequests.forEach(request => {
+                const statusClass = {
+                    'pending': 'badge-warning',
+                    'matched': 'badge-info',
+                    'fulfilled': 'badge-success',
+                    'cancelled': 'badge-danger'
+                }[request.status] || 'badge-info';
+                
+                const urgencyClass = {
+                    'low': 'badge-info',
+                    'medium': 'badge-warning',
+                    'high': 'badge-danger',
+                    'critical': 'badge-danger'
+                }[request.urgency_level] || 'badge-info';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>#${String(request.id).padStart(4, '0')}</strong></td>
+                    <td><span class="blood-tag blood-${request.blood_type.toLowerCase().replace('+', 'pos').replace('-', 'neg')}">${request.blood_type}</span></td>
+                    <td>${request.units_required}</td>
+                    <td><span class="badge ${urgencyClass}">${request.urgency_level}</span></td>
+                    <td><span class="badge ${statusClass}">${request.status}</span></td>
+                    <td>${new Date(request.created_at).toLocaleDateString()}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-icon" title="View Details" onclick="viewRequest(${request.id})"><i class="fa-solid fa-eye"></i></button>
+                            <button class="btn-icon edit" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                            ${request.status === 'pending' ? `<button class="btn-icon delete" title="Cancel" onclick="cancelRequest(${request.id})"><i class="fa-solid fa-times"></i></button>` : ''}
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // View request details
+        function viewRequest(id) {
+            const request = requests.find(r => r.id === id);
+            if (!request) return;
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div style="display: grid; gap: var(--space-md);">
+                    <div style="display: flex; justify-content: space-between; padding: var(--space-md); background: var(--gray-50); border-radius: var(--radius-md);">
+                        <span style="color: var(--gray-600);">Request ID</span>
+                        <strong>#${String(request.id).padStart(4, '0')}</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: var(--space-md); background: var(--gray-50); border-radius: var(--radius-md);">
+                        <span style="color: var(--gray-600);">Blood Type</span>
+                        <span class="blood-tag blood-${request.blood_type.toLowerCase().replace('+', 'pos').replace('-', 'neg')}">${request.blood_type}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: var(--space-md); background: var(--gray-50); border-radius: var(--radius-md);">
+                        <span style="color: var(--gray-600);">Units Required</span>
+                        <strong>${request.units_required}</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: var(--space-md); background: var(--gray-50); border-radius: var(--radius-md);">
+                        <span style="color: var(--gray-600);">Urgency</span>
+                        <span class="badge badge-danger">${request.urgency_level}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: var(--space-md); background: var(--gray-50); border-radius: var(--radius-md);">
+                        <span style="color: var(--gray-600);">Status</span>
+                        <span class="badge badge-success">${request.status}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: var(--space-md); background: var(--gray-50); border-radius: var(--radius-md);">
+                        <span style="color: var(--gray-600);">Hospital</span>
+                        <strong>${request.hospital_name}</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: var(--space-md); background: var(--gray-50); border-radius: var(--radius-md);">
+                        <span style="color: var(--gray-600);">Created</span>
+                        <strong>${new Date(request.created_at).toLocaleString()}</strong>
+                    </div>
+                </div>
+            `;
+            
+            openModal('requestModal');
+        }
+        
+        // Cancel request
+        function cancelRequest(id) {
+            if (confirm('Are you sure you want to cancel this request?')) {
+                requests = requests.map(r => {
+                    if (r.id === id) {
+                        return { ...r, status: 'cancelled' };
+                    }
+                    return r;
+                });
+                localStorage.setItem('bc_requests', JSON.stringify(requests));
+                renderRequests();
+                showToast('Request cancelled successfully', 'success');
+            }
+        }
+        
+        // Filter events
+        document.getElementById('searchInput').addEventListener('input', renderRequests);
+        document.getElementById('statusFilter').addEventListener('change', renderRequests);
+        document.getElementById('urgencyFilter').addEventListener('change', renderRequests);
+        
+        // Initial render
+        renderRequests();
+    </script>
+</body>
+</html>

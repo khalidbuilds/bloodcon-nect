@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar" style="background: linear-gradient(180deg, #e07b0f 0%, #c96d09 100%);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>BloodConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main</span>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="alerts.html">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Alerts</span>
+                    </a>
+                    <a href="history.html">
+                        <i class="fa-solid fa-history"></i>
+                        <span>Donation History</span>
+                    </a>
+                    <a href="profile.html" class="active">
+                        <i class="fa-solid fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" style="background: linear-gradient(135deg, #ff9f1c, #e07b0f);">D</div>
+                    <div class="user-details">
+                        <div class="user-name">Donor User</div>
+                        <div class="user-role">Registered Donor</div>
+                    </div>
+                    <a href="../index.html" style="color: var(--gray-400);" onclick="BloodConnectDB.logout()">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">My Profile</h1>
+            </div>
+
+            <div class="forms-grid">
+                <div class="form-card">
+                    <h3><i class="fa-solid fa-user"></i> Personal Information</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" value="John Smith" readonly>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Blood Type</label>
+                            <select class="form-select">
+                                <option value="A+" selected>A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" class="form-input" value="1990-05-15">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" value="donor@bloodconnect.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-input" value="+1234567893">
+                    </div>
+                </div>
+                
+                <div class="form-card">
+                    <h3><i class="fa-solid fa-map-marker-alt"></i> Location</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-input" value="123 Main Street">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-input" value="Downtown">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">State</label>
+                            <input type="text" class="form-input" value="California">
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: var(--space-xl);"><i class="fa-solid fa-bell"></i> Notification Preferences</h3>
+                    
+                    <div class="form-group">
+                        <label class="urgent-toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch"></span>
+                            <div class="toggle-label">
+                                Emergency Alerts
+                                <span>Get notified when your blood type is needed</span>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="urgent-toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch"></span>
+                            <div class="toggle-label">
+                                Email Notifications
+                                <span>Receive updates via email</span>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="urgent-toggle">
+                            <input type="checkbox">
+                            <span class="toggle-switch"></span>
+                            <div class="toggle-label">
+                                SMS Notifications
+                                <span>Receive text message alerts</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: var(--space-xl); text-align: center;">
+                <button class="btn btn-warning btn-lg" style="background: linear-gradient(135deg, #ff9f1c, #e07b0f); color: white;">
+                    <i class="fa-solid fa-save"></i> Save Changes
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Hospitals - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar" style="background: linear-gradient(180deg, #5a189a 0%, #3d0a6d 100%);">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>BloodConnect</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Dashboard</span>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Overview</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">Management</span>
+                    <a href="hospitals.html" class="active">
+                        <i class="fa-solid fa-hospital"></i>
+                        <span>Hospitals</span>
+                    </a>
+                    <a href="bloodbanks.html">
+                        <i class="fa-solid fa-vial"></i>
+                        <span>Blood Banks</span>
+                    </a>
+                    <a href="donors.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Donors</span>
+                    </a>
+                    <a href="requests.html">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>All Requests</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-section-title">System</span>
+                    <a href="analytics.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" style="background: linear-gradient(135deg, #7b2cbf, #5a189a);">A</div>
+                    <div class="user-details">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">System Administrator</div>
+                    </div>
+                    <a href="../index.html" style="color: var(--gray-400);" onclick="BloodConnectDB.logout()">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Manage Hospitals</h1>
+                <button class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> Add Hospital
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-body" style="padding: 0;">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Location</th>
+                                    <th>Contact Person</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hospitalsTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const hospitals = BloodConnectDB.getHospitals();
+        const tableBody = document.getElementById('hospitalsTableBody');
+        
+        hospitals.forEach(hospital => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>#${hospital.id}</strong></td>
+                <td>${hospital.name}</td>
+                <td>${hospital.location}</td>
+                <td>${hospital.contact_person}</td>
+                <td>${hospital.phone}</td>
+                <td><span class="badge badge-success">Active</span></td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn-icon edit"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-icon delete"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+    </script>
+</body>
+</html>

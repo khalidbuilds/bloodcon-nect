@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodConnect - Real-Time Blood Coordination Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>BloodConnect</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#stats">Impact</a>
+                <div class="nav-dropdown">
+                    <button class="dropbtn">Login <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="dropdown-content">
+                        <a href="hospital/login.html"><i class="fa-solid fa-hospital"></i> Hospital</a>
+                        <a href="bloodbank/login.html"><i class="fa-solid fa-vial"></i> Blood Bank</a>
+                        <a href="donor/login.html"><i class="fa-solid fa-user"></i> Donor</a>
+                        <a href="admin/login.html"><i class="fa-solid fa-shield-halved"></i> Admin</a>
+                    </div>
+                </div>
+                <a href="donor/register.html" class="btn btn-primary">Register as Donor</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#stats">Impact</a>
+        <div class="mobile-login">
+            <a href="hospital/login.html">Hospital Login</a>
+            <a href="bloodbank/login.html">Blood Bank Login</a>
+            <a href="donor/login.html">Donor Login</a>
+            <a href="admin/login.html">Admin Login</a>
+        </div>
+        <a href="donor/register.html" class="btn btn-primary btn-block">Register as Donor</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+                    <span>Emergency Blood Coordination Platform</span>
+                </div>
+                <h1>Save Lives with <span class="gradient-text">Real-Time</span> Blood Coordination</h1>
+                <p>Connect hospitals, blood banks, and donors instantly during medical emergencies. Reduce response time and save more lives with our centralized digital platform.</p>
+                <div class="hero-buttons">
+                    <a href="hospital/login.html" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-hospital"></i> Hospital Portal
+                    </a>
+                    <a href="donor/register.html" class="btn btn-secondary btn-lg">
+                        <i class="fa-solid fa-user-plus"></i> Become a Donor
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="500">0</span>
+                        <span class="stat-label">Hospitals Connected</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="120">0</span>
+                        <span class="stat-label">Blood Banks Partnered</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="15000">0</span>
+                        <span class="stat-label">Donors Registered</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card emergency-card">
+                    <div class="card-header">
+                        <span class="pulse-dot"></span>
+                        <span>Emergency Alert</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="blood-type-display">
+                            <span class="blood-type">A+</span>
+                            <span class="units-needed">3 Units</span>
+                        </div>
+                        <div class="hospital-info">
+                            <i class="fa-solid fa-hospital"></i>
+                            <span>City General Hospital</span>
+                        </div>
+                        <div class="match-status">
+                            <div class="match-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span>2 Blood Banks Matched</span>
+                            </div>
+                            <div class="match-item">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span>5 Donors Notified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-card notification-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Live Notification</span>
+                    </div>
+                    <div class="notification-item">
+                        <div class="blood-icon bg-red">A+</div>
+                        <div class="notification-text">
+                            <strong>Urgent: A+ Blood Needed</strong>
+                            <span>2km away • City General Hospital</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-small">Respond Now</button>
+                </div>
+                <div class="floating-icons">
+                    <div class="float-icon icon-1"><i class="fa-solid fa-droplet"></i></div>
+                    <div class="float-icon icon-2"><i class="fa-solid fa-heart"></i></div>
+                    <div class="float-icon icon-3"><i class="fa-solid fa-users"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2>Everything You Need for <span class="gradient-text">Emergency Response</span></h2>
+                <p>A comprehensive platform designed to streamline blood coordination during medical emergencies</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3>Instant Matching</h3>
+                    <p>Automatically search and match available blood units from multiple blood banks and donors in real-time</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <h3>Smart Notifications</h3>
+                    <p>Send instant alerts to compatible donors and blood banks based on location and blood type requirements</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Real-Time Tracking</h3>
+                    <p>Monitor request status from submission to fulfillment with live updates and progress tracking</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3>Inventory Management</h3>
+                    <p>Blood banks can manage real-time inventory with expiration tracking and automatic alerts</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <h3>Fully Responsive</h3>
+                    <p>Access the platform from any device - mobile, tablet, or desktop with full functionality</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>Secure & Reliable</h3>
+                    <p>Enterprise-grade security with role-based access control for all system users</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">How It Works</span>
+                <h2>Simple <span class="gradient-text">Process Flow</span></h2>
+                <p>From request to fulfillment in four easy steps</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <h3>Hospital Creates Request</h3>
+                    <p>Hospital staff log in and create an emergency blood request specifying blood type, units needed, urgency, and location</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3>System Matches Sources</h3>
+                    <p>Our platform automatically searches blood bank inventories and nearby registered donors for matches</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <h3>Notifications Sent</h3>
+                    <p>Instant notifications are sent to matching blood banks and donors via SMS, email, and in-app alerts</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-icon">
+                        <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                    <h3>Coordination Complete</h3>
+                    <p>Blood is secured, hospital is notified, and logistics or pickup is arranged for immediate delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">75%</span>
+                        <span class="stat-text">Faster Response Time</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">2,500+</span>
+                        <span class="stat-text">Lives Saved</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">89%</span>
+                        <span class="stat-text">Donor Response Rate</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value">150+</span>
+                        <span class="stat-text">Partner Hospitals</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Roles Section -->
+    <section class="user-roles">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Platform Users</span>
+                <h2>Designed for <span class="gradient-text">Everyone</span></h2>
+                <p>Four specialized interfaces tailored to each user's needs</p>
+            </div>
+            <div class="roles-grid">
+                <div class="role-card">
+                    <div class="role-icon hospital">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+                    <h3>Hospitals</h3>
+                    <p>Create emergency blood requests, track status, and manage request history</p>
+                    <a href="hospital/login.html" class="role-link">Hospital Login <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon bloodbank">
+                        <i class="fa-solid fa-vial"></i>
+                    </div>
+                    <h3>Blood Banks</h3>
+                    <p>Manage inventory, view incoming requests, and allocate blood units</p>
+                    <a href="bloodbank/login.html" class="role-link">Blood Bank Login <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon donor">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h3>Donors</h3>
+                    <p>Register, receive alerts, track donations, and help save lives</p>
+                    <a href="donor/register.html" class="role-link">Register Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon admin">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>Administrators</h3>
+                    <p>Monitor system, manage users, and analyze platform performance</p>
+                    <a href="admin/login.html" class="role-link">Admin Login <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Save Lives?</h2>
+                <p>Join BloodConnect today and be part of the emergency blood coordination network</p>
+                <div class="cta-buttons">
+                    <a href="donor/register.html" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-user-plus"></i> Register as Donor
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fa-solid fa-droplet"></i>
+                        <span>BloodConnect</span>
+                    </div>
+                    <p>Real-time blood coordination platform connecting hospitals, blood banks, and donors to save lives during emergencies.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#stats">Impact</a>
+                    <a href="donor/register.html">Become a Donor</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Portals</h4>
+                    <a href="hospital/login.html">Hospital Login</a>
+                    <a href="bloodbank/login.html">Blood Bank Login</a>
+                    <a href="donor/login.html">Donor Login</a>
+                    <a href="admin/login.html">Admin Login</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <a href="mailto:support@bloodconnect.com"><i class="fa-solid fa-envelope"></i> support@bloodconnect.com</a>
+                    <a href="tel:+1234567890"><i class="fa-solid fa-phone"></i> +1 (234) 567-890</a>
+                    <a href="#"><i class="fa-solid fa-location-dot"></i> 123 Health Street, Medical City</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BloodConnect. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

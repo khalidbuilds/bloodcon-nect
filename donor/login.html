@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Login - BloodConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-visual" style="background: linear-gradient(135deg, #ff9f1c 0%, #e07b0f 100%);">
+            <h2>Donor Portal</h2>
+            <p>Access your donor profile, view alerts, and track your donation history.</p>
+            <ul class="feature-list">
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Receive emergency alerts</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Track donation history</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Update your profile</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    <span>View impact statistics</span>
+                </li>
+            </ul>
+        </div>
+        <div class="auth-form-container">
+            <a href="../index.html" class="auth-logo">
+                <i class="fa-solid fa-droplet"></i>
+                <span>BloodConnect</span>
+            </a>
+            <form class="auth-form" id="loginForm">
+                <h1>Welcome Back</h1>
+                <p>Sign in to access your donor portal</p>
+                
+                <div id="errorMessage" class="alert alert-danger" style="display: none;"></div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" name="email" placeholder="donor@bloodconnect.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div style="position: relative;">
+                        <input type="password" class="form-input" name="password" placeholder="Enter your password" required style="padding-right: 40px;">
+                        <span class="password-toggle" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--gray-400);">
+                            <i class="fa-solid fa-eye"></i>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="form-link">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-warning btn-block btn-lg" style="background: linear-gradient(135deg, #ff9f1c, #e07b0f);">
+                    <i class="fa-solid fa-sign-in-alt"></i> Sign In
+                </button>
+                
+                <div class="auth-divider">or</div>
+                
+                <p style="text-align: center; color: var(--gray-500);">
+                    New to BloodConnect? <a href="register.html" class="form-link">Register as Donor</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = this.email.value;
+            const password = this.password.value;
+            
+            const user = BloodConnectDB.login(email, password);
+            
+            if (user && user.role === 'donor') {
+                BloodConnectDB.setCurrentUser(user);
+                window.location.href = 'dashboard.html';
+            } else {
+                const errorDiv = document.getElementById('errorMessage');
+                errorDiv.textContent = 'Invalid email or password. Please try again.';
+                errorDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
